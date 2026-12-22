@@ -1,0 +1,58 @@
+body {
+  font-family: serif;
+  background-color: #2b6091;
+  color: #ffffff;
+  padding: 20px;
+}
+
+fieldset {
+  border: 1px solid #b8cde0;
+  padding: 20px 30px;
+  max-width: 680px;
+}
+
+legend {
+  padding: 0 6px;
+  font-size: 18px;
+}
+
+.part1 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.part2 {
+  width: 220px;
+  text-align: right;
+  padding-right: 16px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+input[type="text"],
+input[type="url"],
+select {
+  padding: 5px 8px;
+  border-radius: 3px;
+  border: 1px solid #8faec9;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="url"] {
+  width: 260px;
+}
+
+input[type="number"] {
+  width: 65px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  border: 1px solid #8faec9;
+  font-size: 14px;
+}

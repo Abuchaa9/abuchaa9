@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlueCollar - ustoi durust, imruz</title>
+<meta name="description" content="BlueCollar ustohoi tajribanokro ba mushtariyon peyvand mekunad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== 1. RANGHO VA ANDOZAHO (token) ===== */
+:root {
+  --denim: #23406B;
+  --denim-dark: #162B4A;
+  --ink: #14233A;
+  --paper: #F2F5F9;
+  --white: #FFFFFF;
+  --hivis: #F2C230;
+  --steel: #5B6B7F;
+  --line: #C9D3E0;
+  --radius: 6px;
+  --wrap: 1120px;
+  --head: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --body: "Public Sans", Arial, sans-serif;
+}
+
+/* ===== 2. ASOSI ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px; /* sarlavha sektsiyaro nopushonad */
+}
+
+body {
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+
+.wrap {
+  width: min(var(--wrap), 100% - 40px);
+  margin-inline: auto;
+}
+
+h1, h2, h3 {
+  font-family: var(--head);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(30px, 4.4vw, 46px);
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+h3 { font-size: 21px; font-weight: 700; }
+
+.lead {
+  max-width: 56ch;
+  color: var(--steel);
+  font-size: 18px;
+}
+
+section { padding: 88px 0; }
+
+/* fokusi klaviatura baroi hama */
+:focus-visible {
+  outline: 3px solid var(--hivis);
+  outline-offset: 3px;
+}
+
+/* ===== 3. TUGMAHO ===== */
+.btn {
+  display: inline-block;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  padding: 14px 26px;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-main { background: var(--hivis); color: var(--ink); }
+.btn-main:hover { background: #FFD54F; }
+
+.btn-line { border-color: var(--denim); color: var(--denim); background: transparent; }
+.btn-line:hover { background: var(--denim); color: var(--white); }
+
+.btn-dark { background: var(--denim); color: var(--white); width: 100%; }
+.btn-dark:hover { background: var(--denim-dark); }
+
+/* ===== 4. SARLAVHA (header) ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 22px;
+  text-decoration: none;
+  color: var(--denim);
+}
+
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  background: var(--denim);
+  border-radius: 4px;
+  position: relative;
+}
+
+/* belgii "shokul" (plumb line) dar logo */
+.logo-mark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  width: 4px;
+  height: 18px;
+  margin-left: -2px;
+  background: var(--hivis);
+}
+
+.nav { display: flex; align-items: center; gap: 28px; }
+
+.nav a {
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+  padding: 6px 0;
+  border-bottom: 3px solid transparent;
+}
+
+.nav a:hover,
+.nav a.active { border-bottom-color: var(--hivis); }
+
+.nav .btn { padding: 9px 18px; border-bottom: 2px solid transparent; }
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 2px solid var(--denim);
+  border-radius: var(--radius);
+  color: var(--denim);
+  font: 700 15px var(--head);
+  padding: 7px 14px;
+  cursor: pointer;
+}
+
+/* ===== 5. HERO ===== */
+.hero {
+  padding: 72px 0 0;
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 40px 40px,
+    var(--paper);
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: center;
+  padding-bottom: 72px;
+}
+
+.hero h1 {
+  font-size: clamp(44px, 7.4vw, 84px);
+  font-weight: 800;
+  color: var(--denim);
+  margin-bottom: 22px;
+}
+
+.hero .lead { margin-bottom: 32px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* "naryad" - varaqai kor, ki mohiyati saytro nishon medihad */
+.slip {
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 8px 8px 0 var(--denim);
+  padding: 26px;
+}
+
+.slip-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--head);
+  font-weight: 700;
+  padding-bottom: 14px;
+  border-bottom: 2px dashed var(--line);
+  margin-bottom: 14px;
+}
+
+.slip dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; }
+.slip dt { color: var(--steel); font-size: 15px; }
+.slip dd { font-weight: 600; text-align: right; }
+
+.slip-status {
+  margin-top: 18px;
+  padding: 10px 14px;
+  background: var(--hivis);
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ===== 6. METR (tape measure) - chizi asosi ===== */
+.tape {
+  position: relative;
+  height: 54px;
+  background: var(--hivis);
+  border-top: 2px solid var(--ink);
+  overflow: hidden;
+}
+
+.tape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 10px) bottom / 100% 10px no-repeat,
+    repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 50px) bottom / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 100px) bottom / 100% 30px no-repeat;
+}
+
+.tape-nums { display: flex; position: absolute; top: 4px; left: 0; }
+
+.tape-nums span {
+  flex: 0 0 100px;
+  padding-left: 7px;
+  font: 800 15px var(--head);
+}
+
+/* ===== 7. XIZMATHO ===== */
+.services { background: var(--white); }
+.services .lead { margin-bottom: 40px; }
+.trades { list-style: none; border-top: 2px solid var(--ink); }
+
+.trades li {
+  display: grid;
+  grid-template-columns: 200px 1fr 150px 150px;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 12px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s;
+}
+
+.trades li:hover { background: var(--paper); }
+.trades p { color: var(--steel); }
+.trades .price { font-weight: 600; }
+
+.trades a {
+  font-weight: 600;
+  color: var(--denim);
+  text-underline-offset: 4px;
+}
+
+/* ===== 8. CHI TAVR KOR MEKUNAD ===== */
+.steps { background: var(--denim); color: var(--white); }
+.steps h2 { color: var(--white); }
+.steps .lead { color: #C5D3E8; margin-bottom: 44px; }
+
+.step-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  counter-reset: step;
+}
+
+.step-list li { counter-increment: step; border-top: 4px solid var(--hivis); padding-top: 18px; }
+
+.step-list li::before {
+  content: counter(step);
+  display: block;
+  font: 800 52px var(--head);
+  color: var(--hivis);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.step-list p { color: #C5D3E8; margin-top: 8px; }
+
+/* ===== 9. KAFOLAT ===== */
+.promise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.promise-grid div { border-left: 4px solid var(--denim); padding-left: 20px; }
+.promise-grid p { color: var(--steel); margin-top: 8px; }
+
+/* ===== 10. SHARHHO ===== */
+.reviews { background: var(--white); }
+
+.quotes {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 48px;
+  margin-top: 36px;
+}
+
+blockquote { font-size: 22px; line-height: 1.45; font-family: var(--head); font-weight: 500; }
+blockquote footer { margin-top: 14px; font: 500 15px var(--body); color: var(--steel); }
+.quotes blockquote:last-child { font-size: 18px; border-left: 3px solid var(--line); padding-left: 24px; }
+
+/* ===== 11. SAVOLHO (FAQ) ===== */
+.faq-list { max-width: 760px; margin-top: 32px; border-top: 2px solid var(--ink); }
+details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+
+summary {
+  cursor: pointer;
+  font: 700 19px var(--head);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 26px; line-height: 1; color: var(--denim); }
+details[open] summary::after { content: "\2212"; }
+details p { margin-top: 12px; color: var(--steel); max-width: 62ch; }
+
+/* ===== 12. TAMOS ===== */
+.contact { background: var(--white); border-top: 1px solid var(--line); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.contact address { font-style: normal; margin-top: 28px; display: grid; gap: 6px; }
+.contact address strong { font-family: var(--head); font-size: 20px; }
+
+form { background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); padding: 28px; }
+.field { margin-bottom: 18px; }
+label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 15px; }
+
+input, select, textarea {
+  width: 100%;
+  font: 400 16px var(--body);
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+}
+
+input:focus, select:focus, textarea:focus { border-color: var(--denim); outline: none; }
+textarea { min-height: 110px; resize: vertical; }
+.field.bad input { border-color: #B3261E; }
+.error { color: #B3261E; font-size: 14px; margin-top: 4px; min-height: 18px; }
+
+.form-ok {
+  display: none;
+  margin-top: 16px;
+  padding: 14px;
+  background: #E3F3E6;
+  border: 2px solid #2E7D32;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.form-ok.show { display: block; }
+
+/* ===== 13. PAYGOH (footer) ===== */
+.footer { background: var(--ink); color: #C5D3E8; padding: 40px 0; font-size: 15px; }
+
+.footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer a { text-decoration: none; margin-left: 18px; }
+.footer a:hover { color: var(--hivis); }
+
+/* ===== 14. TELEFON VA PLANSHET ===== */
+@media (max-width: 920px) {
+  section { padding: 64px 0; }
+  .hero-grid, .contact-grid, .quotes { grid-template-columns: 1fr; gap: 40px; }
+  .step-list, .promise-grid { grid-template-columns: 1fr; }
+  .trades li { grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .trades p { grid-column: 1 / -1; order: 3; }
+  .menu-btn { display: block; }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav.open { display: flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== SARLAVHA ===== -->
+<header class="header">
+  <div class="wrap">
+    <a href="#asosi" class="logo"><span class="logo-mark"></span>BlueCollar</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menyu</button>
+    <nav class="nav" id="nav">
+      <a href="#asosi">Asosi</a>
+      <a href="#xizmatho">Xizmatho</a>
+      <a href="#chitavr">Chi tavr kor mekunad</a>
+      <a href="#savolho">Savolho</a>
+      <a href="#tamos" class="btn btn-main">Ustod xondan</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== HERO ===== -->
+<section id="asosi" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Ustoi durust. Imruz.</h1>
+      <p class="lead">
+        BlueCollar ustohoi tajribanok - barqkor, lulakash, naqqosh va digaronro
+        ba mushtariyon peyvand mekunad. Kori xudro navised, narxro pesh az kor medoned.
+      </p>
+      <div class="hero-actions">
+        <a href="#tamos" class="btn btn-main">Kor sabt kardan</a>
+        <a href="#xizmatho" class="btn btn-line">Xizmathoro didan</a>
+      </div>
+    </div>
+
+    <aside class="slip" aria-label="Namunai naryad">
+      <div class="slip-head"><span>Naryad</span><span>No 0142</span></div>
+      <dl>
+        <dt>Kor</dt><dd>Nasbi rozetkaho</dd>
+        <dt>Ustod</dt><dd>Barqkor</dd>
+        <dt>Vaqt</dt><dd>Imruz, 16:00</dd>
+        <dt>Narx</dt><dd>120 somoni</dd>
+      </dl>
+      <div class="slip-status">Ustod qabul kard</div>
+    </aside>
+  </div>
+
+  <!-- metr: raqamho ba vositai JavaScript pur meshavand -->
+  <div class="tape" aria-hidden="true"><div class="tape-nums" id="tapeNums"></div></div>
+</section>
+
+<!-- ===== XIZMATHO ===== -->
+<section id="xizmatho" class="services">
+  <div class="wrap">
+    <h2>Xizmatho</h2>
+    <p class="lead">Narxho namuna hastand. Narxi aniq pas az tasviri kor, pesh az shuru meayad.</p>
+
+    <ul class="trades">
+      <li>
+        <h3>Barqkor</h3>
+        <p>Rozetka, chiroq, simkashi, shitok.</p>
+        <span class="price">az 80 somoni</span>
+        <a href="#tamos">Ustod xondan</a>
+      </li>
+      <li>
+        <h3>Lulakash</h3>
+        <p>Obrasonii lula, tualet, hammom, obgarmkun.</p>
+        <span class="price">az 90 somoni</span>
+        <a href="#tamos">Ustod xondan</a>
+      </li>
+      <li>
+        <h3>Naqqosh</h3>
+        <p>Rangi devor, shifti, dar va tingaho.</p>
+        <span class="price">az 60 somoni</span>
+        <a href="#tamos">Ustod xondan</a>
+      </li>
+      <li>
+        <h3>Duradgar</h3>
+        <p>Mebel, dar, deraza, tasmai pol.</p>
+        <span class="price">az 100 somoni</span>
+        <a href="#tamos">Ustod xondan</a>
+      </li>
+      <li>
+        <h3>Plitakor</h3>
+        <p>Plitai pol, devor, hammom va oshxona.</p>
+        <span class="price">az 70 somoni</span>
+        <a href="#tamos">Ustod xondan</a>
+      </li>
+      <li>
+        <h3>Ustoi umumi</h3>
+        <p>Korhoi khurd: ochiq kardan, nasb kardan, tamir.</p>
+        <span class="price">az 50 somoni</span>
+        <a href="#tamos">Ustod xondan</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== CHI TAVR KOR MEKUNAD ===== -->
+<section id="chitavr" class="steps">
+  <div class="wrap">
+    <h2>Chi tavr kor mekunad</h2>
+    <p class="lead">Se qadam, ki az tasviri kor to ijroi on meravad.</p>
+
+    <ol class="step-list">
+      <li>
+        <h3>Korro tasvir kuned</h3>
+        <p>Navised, ki chi lozim ast va kay. Surat firistodan hatmi nest, vale kumak mekunad.</p>
+      </li>
+      <li>
+        <h3>Narxro bigired</h3>
+        <p>Ustoho pesh az kor narx va vaqti omadanro mefirestand. Shumo behtarinashro intixob mekuned.</p>
+      </li>
+      <li>
+        <h3>Ustod meoyad</h3>
+        <p>Pas az kor kori ijrosudaro tekshired va tanho on vaqt pul medihed.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== KAFOLAT ===== -->
+<section id="kafolat">
+  <div class="wrap">
+    <h2>Chi tavr ustohoro intixob mekunem</h2>
+    <p class="lead">Har ustod pesh az shuru tekshirish meguzarad.</p>
+
+    <div class="promise-grid">
+      <div>
+        <h3>Hujjatho tasdiq shuda</h3>
+        <p>Shaxsiyat va tajribai ustod pesh az qabul tekshirda meshavad.</p>
+      </div>
+      <div>
+        <h3>Narx pesh az kor</h3>
+        <p>Narxi pesh guftashuda dar vaqti kor ba bolo nameravad.</p>
+      </div>
+      <div>
+        <h3>Kafolati 30 ruz</h3>
+        <p>Agar kor kamyob bosad, ustod onro bepul durust mekunad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SHARHHO ===== -->
+<section id="sharhho" class="reviews">
+  <div class="wrap">
+    <h2>Mushtariyon chi megoyand</h2>
+
+    <div class="quotes">
+      <blockquote>
+        Lula soati 9 shikast, soati 11 ustod omad. Narx hamon bud, ki guftaand.
+        <footer>Madina, nasbi lula</footer>
+      </blockquote>
+      <blockquote>
+        Devorhoro naqqosh zud va tamiz rang kard. Joyro ham tamiz kard.
+        <footer>Farrux, naqqoshii xona</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SAVOLHO ===== -->
+<section id="savolho">
+  <div class="wrap">
+    <h2>Savolhoi muntazam</h2>
+
+    <div class="faq-list">
+      <details>
+        <summary>Sabti kor pul meistad?</summary>
+        <p>Na. Kor sabt kardan va pesnihodhoro didan bepul ast. Tanho ba ustod pul medihed.</p>
+      </details>
+      <details>
+        <summary>Ustod chand vaqt meoyad?</summary>
+        <p>Ba kor vobasta ast. Korhoi tezkor aksar dar hamon ruz ijro meshavand.</p>
+      </details>
+      <details>
+        <summary>Agar kor ba man namepasandad?</summary>
+        <p>Dar muddati 30 ruz ba mo murojiat kuned. Ustod kamchinihoro bepul ruyi mekunad.</p>
+      </details>
+      <details>
+        <summary>Man ustod shudan metavonam?</summary>
+        <p>Ha. Anketaro pur kuned, va mo ba shumo zang mezanem.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TAMOS ===== -->
+<section id="tamos" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Kori xudro navised</h2>
+      <p class="lead">Mo dar davomi yak soat ba shumo zang mezanem.</p>
+      <address>
+        <strong>+992 00 000 00 00</strong>
+        <span>info@bluecollar.tj</span>
+        <span>Du-Sha: 08:00 - 20:00</span>
+      </address>
+    </div>
+
+    <form id="orderForm" novalidate>
+      <div class="field">
+        <label for="name">Nomi shumo</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+        <div class="error" id="nameErr"></div>
+      </div>
+      <div class="field">
+        <label for="phone">Telefon</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+992 00 000 00 00" required>
+        <div class="error" id="phoneErr"></div>
+      </div>
+      <div class="field">
+        <label for="trade">Kasb</label>
+        <select id="trade" name="trade">
+          <option>Barqkor</option>
+          <option>Lulakash</option>
+          <option>Naqqosh</option>
+          <option>Duradgar</option>
+          <option>Plitakor</option>
+          <option>Ustoi umumi</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="job">Chi kor lozim ast?</label>
+        <textarea id="job" name="job"></textarea>
+      </div>
+      <button type="submit" class="btn btn-dark">Kor sabt kardan</button>
+      <div class="form-ok" id="formOk" role="status">Daroxost qabul shud. Zud zang mezanem.</div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== PAYGOH ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> BlueCollar</span>
+    <span>
+      <a href="#xizmatho">Xizmatho</a>
+      <a href="#savolho">Savolho</a>
+      <a href="#tamos">Tamos</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+/* ===== JAVASCRIPT ===== */
+
+// 1. Menyui telefon: tugma menyuro mekushoyad va mepushad
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+
+menuBtn.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+});
+
+// Vaqte silka bosida shavad, menyu mepushad
+nav.querySelectorAll("a").forEach((a) => {
+  a.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+// 2. Raqamhoi metr: har 100px yak raqam
+const tapeNums = document.getElementById("tapeNums");
+
+function fillTape() {
+  const count = Math.ceil(window.innerWidth / 100) + 1;
+  tapeNums.innerHTML = "";
+  for (let i = 1; i <= count; i++) {
+    const s = document.createElement("span");
+    s.textContent = i * 10;
+    tapeNums.appendChild(s);
+  }
+}
+
+fillTape();
+window.addEventListener("resize", fillTape);
+
+// 3. Silkai faol dar menyu (kodom section dida meshavad)
+const links = document.querySelectorAll(".nav a:not(.btn)");
+const sections = document.querySelectorAll("main section");
+
+const watcher = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        links.forEach((l) => {
+          l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id);
+        });
+      }
+    });
+  },
+  { rootMargin: "-40% 0px -55% 0px" }
+);
+
+sections.forEach((s) => watcher.observe(s));
+
+// 4. Shakl: tekshirish va peyomi muvaffaqiyat
+const form = document.getElementById("orderForm");
+const formOk = document.getElementById("formOk");
+
+function setError(inputId, errId, text) {
+  const field = document.getElementById(inputId).parentElement;
+  document.getElementById(errId).textContent = text;
+  field.classList.toggle("bad", text !== "");
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  formOk.classList.remove("show");
+
+  const name = form.name.value.trim();
+  const phone = form.phone.value.replace(/[^0-9]/g, "");
+  let ok = true;
+
+  if (name.length < 2) {
+    setError("name", "nameErr", "Nomi xudro navised.");
+    ok = false;
+  } else {
+    setError("name", "nameErr", "");
+  }
+
+  if (phone.length < 9) {
+    setError("phone", "phoneErr", "Raqami telefonro durust navised.");
+    ok = false;
+  } else {
+    setError("phone", "phoneErr", "");
+  }
+
+  if (ok) {
+    formOk.classList.add("show");
+    form.reset();
+  }
+});
+
+// 5. Sol dar paygoh
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+input{
+    border: none;
+    outline: none;
+    border-bottom: 2px solid gray;
+    background-color: blue;
+    color: aqua;
+}
+fieldset{
+    width: fit-content;
+    margin: auto;
+    background-color: aquamarine;
+    color: coral;
+}

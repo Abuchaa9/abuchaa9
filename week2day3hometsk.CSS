@@ -1,0 +1,168 @@
+body{
+   margin: 0;
+   font-family: Arial;
+}
+.bu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 30px;
+    box-shadow: 0 2px 5px gray;
+   
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px 30px;
+    min-height: 100vh;
+    gap: 30px;
+}
+
+.text {
+    width: 48%;
+}
+
+.text h1 {
+    font-size: 43px;
+    color: #263238;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.text span {
+    color: #e84952;
+}
+
+.text p {
+    font-size: 18px;
+    color: #455a64;
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+
+button {
+    background-color: #ed4650;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 17px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.image {
+    width: 52%;
+}
+
+.image img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.about {
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 70px;
+    gap: 70px;
+}
+
+.about-img {
+    width: 45%;
+}
+
+.about-img img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.about-text {
+    width: 55%;
+}
+
+.about-text h1 {
+    font-size: 30px;
+    color: #263238;
+    margin-bottom: 25px;
+}
+
+.about-text h1 span {
+    color: #e84952;
+}
+
+.about-text p {
+    font-size: 17px;
+    color: #455a64;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+
+.services {
+    width: 100%;
+    max-width: 1120px;
+    margin: 50px auto;
+    padding: 20px 30px;
+   
+}
+
+.services h1 {
+    text-align: center;
+    color: #263238;
+    font-size: 30px;
+    margin-bottom: 40px;
+}
+
+.cards {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.card {
+    width: 33.3%;
+}
+
+.icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #e84952;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #455a64;
+    font-size: 17px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.card button {
+    background-color: #e84952;
+    color: white;
+    border: none;
+    padding: 10px 17px;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}

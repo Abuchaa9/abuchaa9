@@ -1,0 +1,24 @@
+.box{
+    width: 200px;
+    height: 200px;
+}
+.a{
+    border: 3px solid black;
+    width: 80px ;
+    margin: auto;
+}
+.box1{
+    background-color: gray;
+}
+body{
+    height: 3000px;
+}
+.box2{
+    position: static;
+    z-index: -1;
+    top: 0px;
+ background-color: green;
+}
+.box3{
+    background-color: purple
+}

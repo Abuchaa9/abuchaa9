@@ -1,0 +1,63 @@
+*{
+    margin: 0;
+    front-family: sans-serif;
+}
+.top{
+    position: relative;
+    background-color: brown;
+    display: flex;
+    color: white;
+    box-shadow: 0 2px 5px black;
+}
+.Link{
+    front-size: 20px;
+    padding: 20px;
+}
+
+.home{
+    background-color: white;
+    color: black;
+}
+.Link:hover{
+    background-color: white;
+    color: black;
+    cursor: pointer;
+}
+.home:hover{
+    cursor: pointer;
+    background-color:#6A737B;
+}
+.part1{
+    background-color: brown;
+    color: white;
+    padding: 130px 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+}
+.part1 h1{
+    front-size: 70;
+    front-weight: 300;
+}
+.part p{
+    front-size: 22px;
+}
+.part1 button{
+    padding: 14px 25px;
+    border: none;
+    background-color: black;
+    color: white;
+}
+.part1 button:hover{
+    cursor: pointer;
+    background-color: lightgrey;
+    color: black;
+}
+
+.image{
+    width: 350px;
+    height: 350px;
+    margin-left: 900px;
+    margin-top: 125px;
+}

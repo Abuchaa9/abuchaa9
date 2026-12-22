@@ -1,0 +1,39 @@
+.a{
+    background-color: #F2F2F2;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 900px;
+}
+p{
+    font-size: 17px;
+    color: #1C2752;
+}
+.v{
+    margin-left: auto;
+}
+.abu{
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+     justify-content: space-around;
+}
+
+.w1{
+    display: flex;
+    gap: 10px;
+}
+.abu2{
+    width: 68px;
+    height: 68px;
+}
+.cards{
+    display: flex;
+    margin-top: 30px;
+    gap: 200px;
+}
+.abucha9{
+    width: 200px;
+    height: auto;
+    background-color: #1C2752;
+}
